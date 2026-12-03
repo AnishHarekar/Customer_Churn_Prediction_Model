@@ -29,8 +29,7 @@ YesNoNoInternet = Literal["Yes", "No", "No internet service"]
 
 
 class CustomerData(BaseModel):
-    latitude: float
-    longitude: float
+    lat_long: str
     gender: Literal["Male", "Female"]
     senior_citizen: YesNo
     partner: YesNo
@@ -55,7 +54,7 @@ class CustomerData(BaseModel):
 
 # JSON field name -> column name the model was trained on
 COLUMN_MAP = {
-    "latitude": "Latitude", "longitude": "Longitude", "gender": "Gender",
+    "lat_long": "Lat Long", "gender": "Gender",
     "senior_citizen": "Senior Citizen", "partner": "Partner", "dependents": "Dependents",
     "tenure_months": "Tenure Months", "phone_service": "Phone Service",
     "multiple_lines": "Multiple Lines", "internet_service": "Internet Service",
