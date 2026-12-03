@@ -41,7 +41,7 @@ def test_health(client):
 
 def test_predict_returns_expected_fields(client):
     r = client.post("/predict", json=VALID)
-    assert r.status_code == 200
+    assert r.status_code == 200, r.text
     body = r.json()
     assert 0 <= body["churn_risk_score"] <= 1
     assert body["churn_prediction"] in (0, 1)
