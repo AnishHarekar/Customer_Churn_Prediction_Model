@@ -57,8 +57,7 @@ const groups = [
     ["senior_citizen", "Senior citizen", YN],
     ["partner", "Has a partner", YN],
     ["dependents", "Has dependents", YN],
-    ["latitude", "Latitude", "number", 34.05, "any"],
-    ["longitude", "Longitude", "number", -118.24, "any"]]],
+  ]],
   ["Phone and internet", [
     ["phone_service", "Phone service", ["Yes", "No"]],
     ["multiple_lines", "Multiple lines", ["No", "Yes", "No phone service"]],
@@ -83,7 +82,7 @@ $("form").innerHTML = groups.map(([title, fs]) =>
   `<fieldset><legend>${title}</legend><div class="grid">` +
   fs.map(([id, label, x, d, step]) => `<label>${label}` + (Array.isArray(x)
     ? `<select id="${id}">${x.map(o => `<option>${o}</option>`).join("")}</select>`
-    : `<input id="${id}" type="number" value="${d}" step="${step}" min="${id === "latitude" || id === "longitude" ? "" : 0}" required>`) + `</label>`).join("") +
+    : `<input id="${id}" type="number" value="${d}" step="${step}" min="0" required>`) + `</label>`).join("") +
   `</div></fieldset>`).join("") + `<button id="go" type="submit">Predict risk</button>`;
 
 // Keep related answers consistent: no phone / no internet lock the dependent fields
