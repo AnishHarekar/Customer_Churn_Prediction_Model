@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from main import BASE_DIR, app
 
 VALID = {
-    "lat_long": "34.059281, -118.30742", "gender": "Male", "senior_citizen": "No",
+    "gender": "Male", "senior_citizen": "No",
     "partner": "No", "dependents": "No", "tenure_months": 2, "phone_service": "Yes",
     "multiple_lines": "No", "internet_service": "Fiber optic", "online_security": "No",
     "online_backup": "No", "device_protection": "No", "tech_support": "No",
